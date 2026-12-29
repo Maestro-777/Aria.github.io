@@ -40,7 +40,7 @@ function sendNavigation(page) {
 function NavigationButton({ page, label, Icon, active, onSelect, compact = false }) {
   if (compact) {
     return (
-      <button type="button" className={\`aria-mobile-nav-item \${active ? "is-active" : ""}\`}
+      <button type="button" className={`aria-mobile-nav-item ${active ? "is-active" : ""}`}
         aria-current={active ? "page" : undefined} onClick={() => onSelect(page)}>
         <Icon size={19} strokeWidth={1.8} aria-hidden="true" />
         <span>{label}</span>
@@ -48,7 +48,7 @@ function NavigationButton({ page, label, Icon, active, onSelect, compact = false
     );
   }
   return (
-    <Button variant="ghost" size="nav" className={\`aria-mobile-sheet-item \${active ? "is-active" : ""}\`}
+    <Button variant="ghost" size="nav" className={`aria-mobile-sheet-item ${active ? "is-active" : ""}`}
       aria-current={active ? "page" : undefined} onClick={() => onSelect(page)}>
       <Icon size={17} strokeWidth={1.8} aria-hidden="true" />
       <span>{label}</span>
