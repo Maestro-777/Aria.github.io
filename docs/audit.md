@@ -43,7 +43,7 @@ A new calendar_event_deliveries table records Telegram notification attempts per
 - aria-agent: retired with HTTP 410 Gone; the former web-agent is no longer an active interface.
 - aria-notify: active, version 15.
 - aria-dashboard: active, version 4; read-only and opened from Telegram.
-- aria-chat: legacy endpoint retained but not referenced by the current Dashboard or Telegram flow.
+- aria-chat: retired with HTTP 410 Gone; the legacy web-chat route is disabled.
 - Database changes are additive. No existing business records were deleted or rewritten.
 
 ## Known deployment dependency
