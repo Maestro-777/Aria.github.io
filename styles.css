@@ -258,9 +258,10 @@ kbd{flex:none;padding:2px 5px;border:1px solid var(--line-strong);border-radius:
   .topbar-left,.topbar-actions{gap:6px}
   .breadcrumb{gap:7px;font-size:10px}
   .search-box{width:38px;height:38px;justify-content:center;padding:0 10px}
-  .search-box input,.search-box kbd{display:none}
+  .search-box input{display:block;width:0;min-width:0;opacity:0;pointer-events:none;transition:width .16s ease,opacity .16s ease}
+  .search-box kbd{display:none}
   .search-box:focus-within{position:absolute;left:58px;right:158px;z-index:22;width:auto;justify-content:flex-start;background:var(--surface)}
-  .search-box:focus-within input{display:block}
+  .search-box:focus-within input{width:100%;opacity:1;pointer-events:auto}
   .telegram-link{width:38px;height:38px;padding:0}
   .telegram-link span:last-child{display:none}
   .icon-button{width:38px;height:38px}
