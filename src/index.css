@@ -1,3 +1,10 @@
+@import "./styles/00-foundation.css";
+@import "./styles/10-overview.css";
+@import "./styles/20-page-compositions.css";
+@import "./styles/30-analytics-system.css";
+@import "./styles/40-budgets-activity.css";
+@import "./styles/50-visual-polish.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;

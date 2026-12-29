@@ -1,0 +1,170 @@
+/* ARIA 2.0 — final visual layer. Keep page-specific rules in their own modules. */
+:root {
+  --bg: #090c14;
+  --sidebar: #0d111c;
+  --surface: #111725;
+  --surface-2: #161f30;
+  --surface-3: #202b40;
+  --line: rgba(183, 197, 226, .095);
+  --line-strong: rgba(183, 197, 226, .17);
+  --text: #eef2fb;
+  --muted: #a4afc4;
+  --faint: #75829b;
+  --accent: #a99aff;
+  --accent-strong: #8d7cf3;
+  --accent-soft: rgba(169, 154, 255, .13);
+  --green: #69d7b1;
+  --green-soft: rgba(105, 215, 177, .11);
+  --red: #ff8e9f;
+  --red-soft: rgba(255, 142, 159, .11);
+  --amber: #f0c27c;
+  --amber-soft: rgba(240, 194, 124, .12);
+  --blue: #8dbdff;
+  --shadow: 0 12px 34px rgba(0, 0, 0, .20);
+  --shadow-lg: 0 28px 80px rgba(0, 0, 0, .38);
+  --radius: 18px;
+  --radius-sm: 12px;
+}
+:root[data-theme="light"] {
+  --bg: #f4f6fb;
+  --sidebar: #fbfcff;
+  --surface: #ffffff;
+  --surface-2: #f7f8fc;
+  --surface-3: #edf0f7;
+  --line: rgba(38, 48, 77, .085);
+  --line-strong: rgba(38, 48, 77, .15);
+  --text: #202943;
+  --muted: #64708a;
+  --faint: #929cb0;
+  --accent: #705ce0;
+  --accent-strong: #5e4bd0;
+  --accent-soft: rgba(112, 92, 224, .10);
+  --green: #168b68;
+  --green-soft: rgba(22, 139, 104, .09);
+  --red: #ce5268;
+  --red-soft: rgba(206, 82, 104, .09);
+  --amber: #a66d1b;
+  --amber-soft: rgba(166, 109, 27, .10);
+  --blue: #397dbb;
+  --shadow: 0 10px 28px rgba(35, 47, 76, .055);
+  --shadow-lg: 0 24px 60px rgba(35, 47, 76, .13);
+}
+html { background: var(--bg); }
+body {
+  background:
+    radial-gradient(ellipse at 82% -8%, rgba(120, 101, 235, .10), transparent 34rem),
+    radial-gradient(ellipse at 8% 30%, rgba(64, 112, 190, .045), transparent 28rem),
+    var(--bg);
+}
+.sidebar {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--sidebar) 96%, var(--accent-soft)), var(--sidebar) 42%);
+  box-shadow: 12px 0 42px rgba(0, 0, 0, .08);
+}
+.brand-mark {
+  border-radius: 14px;
+  background: linear-gradient(145deg, #b3a5ff 0%, #806ff0 55%, #5c73dc 100%);
+  box-shadow: 0 9px 26px rgba(124, 107, 235, .28);
+}
+.nav-item { min-height: 44px; border-radius: 11px; }
+.nav-item.active {
+  border-color: color-mix(in srgb, var(--accent) 24%, transparent);
+  background: linear-gradient(100deg, var(--accent-soft), color-mix(in srgb, var(--accent-soft) 28%, transparent));
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+.topbar {
+  background: color-mix(in srgb, var(--bg) 84%, transparent);
+  border-bottom-color: var(--line);
+  backdrop-filter: blur(22px) saturate(150%);
+}
+.content { max-width: 1680px; }
+.page-title { letter-spacing: -1.05px; }
+.metric-card, .panel, .note-card, .account-card, .status-card, .budget-card {
+  border-color: var(--line);
+  box-shadow: var(--shadow);
+}
+.metric-card, .panel {
+  background: linear-gradient(145deg, color-mix(in srgb, var(--surface) 96%, white 4%), var(--surface));
+}
+.metric-card {
+  min-height: 146px;
+  border-radius: 19px;
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.metric-card:hover, .note-card:hover, .account-card:hover, .budget-card:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--accent) 30%, var(--line));
+  box-shadow: 0 18px 42px rgba(0, 0, 0, .20);
+}
+.metric-icon { border: 1px solid color-mix(in srgb, var(--accent) 13%, transparent); }
+.panel { border-radius: 19px; }
+.panel-head { margin-bottom: 20px; }
+.page-insight, .approval-security {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.025), var(--shadow);
+}
+.data-table { border-collapse: separate; border-spacing: 0; }
+.data-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--surface-2);
+  color: var(--faint);
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: .75px;
+  text-transform: uppercase;
+}
+.data-table tbody tr { transition: background .15s ease; }
+.data-table tbody tr:hover { background: color-mix(in srgb, var(--accent-soft) 42%, transparent); }
+.search-box, .select-control, .range-select, .subtle-button {
+  border-radius: 11px;
+}
+.search-box:focus-within, .select-control:focus-visible, .range-select:focus-visible {
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.subtle-button, .icon-button, .telegram-link { transition: all .18s ease; }
+.icon-button:hover { transform: translateY(-1px); }
+.telegram-link {
+  border-color: color-mix(in srgb, var(--accent) 18%, transparent);
+  background: linear-gradient(120deg, var(--accent-soft), color-mix(in srgb, var(--accent) 5%, transparent));
+}
+.empty-state, .loading-state {
+  border: 1px dashed var(--line-strong);
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--surface) 76%, transparent);
+}
+:focus-visible { outline-offset: 3px; }
+@media (min-width: 1500px) {
+  .content { padding-right: 48px; padding-left: 48px; }
+  .metric-grid { gap: 18px; }
+}
+@media (max-width: 1100px) {
+  :root { --sidebar-width: 238px; }
+  .topbar { gap: 12px; }
+  .search-box { width: min(210px, 22vw); }
+  .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  body { background: var(--bg); }
+  .topbar { padding: 0 12px; }
+  .topbar-actions { gap: 6px; }
+  .content { padding: 18px 13px calc(34px + var(--mobile-nav-height) + env(safe-area-inset-bottom)); }
+  .page-head { align-items: flex-start; flex-direction: column; }
+  .head-actions { width: 100%; justify-content: flex-start; }
+  .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .metric-card { min-height: 122px; padding: 13px; }
+  .panel { padding: 15px; }
+  .footer { padding-bottom: calc(14px + var(--mobile-nav-height) + env(safe-area-inset-bottom)); }
+  .data-table { min-width: 640px; }
+  .table-wrap { max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; }
+  .topbar-actions .telegram-link { display: none; }
+}
+@media (max-width: 380px) {
+  .content { padding-right: 10px; padding-left: 10px; }
+  .metric-grid { gap: 8px; }
+  .metric-card { padding: 11px; }
+  .metric-top { gap: 6px; }
+  .metric-value { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
