@@ -657,8 +657,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 @media (max-width: 620px) {
   :root { --sidebar-width: 0px; --mobile-nav-height: 66px; }
   body { background: var(--bg); }
-  /* Preserve the legacy off-canvas drawer and its open/backdrop interaction. */
-  .sidebar { display: flex; width: var(--sidebar-width); }
+  /* Phones use the dedicated React bottom navigation; the sidebar drawer is tablet-only. */
+  .sidebar { display: none; }
   .main-shell { margin-left: 0; }
   .topbar { height: 60px; padding: 0 12px; }
   .breadcrumb { gap: 6px; font-size: 9px; }
@@ -693,6 +693,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .calendar-event-dot { font-size: 6px; }
   .data-table { min-width: 650px; }
   .footer { padding: 12px 12px calc(14px + var(--mobile-nav-height) + env(safe-area-inset-bottom)); font-size: 7px; }
+  .toast-region { bottom: calc(var(--mobile-nav-height) + 12px + env(safe-area-inset-bottom)); }
   .approval-security { align-items: flex-start; flex-wrap: wrap; padding: 13px; }
 }
 @media (max-width: 390px) {
