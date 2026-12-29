@@ -31,13 +31,14 @@ A new calendar_event_deliveries table records Telegram notification attempts per
 - Reminder delivery uses an atomic database claim function and a stale-claim recovery window to prevent concurrent duplicate sends.
 - Recurring reminders advance their due date only after Telegram accepts the notification; one-time reminders are marked completed.
 - Calendar notifications use a unique event-occurrence/reminder-offset key and an atomic claim function. Daily, weekly, monthly and yearly recurrence are supported.
-- The existing one-minute scheduler is checked through a restricted status RPC; the Dashboard reports its latest run and health rather than assuming it is online.
+- Calendar create/update operations check overlaps across existing and recurring events for a rolling 366-day horizon. A conflict blocks the write; bypass is allowed only after the owner explicitly confirms.
+- The existing one-minute scheduler uses a 10-second HTTP timeout and is checked through a restricted status RPC that inspects both cron runs and the latest HTTP response; the Dashboard reports its health rather than assuming it is online.
 - Failed request paths in the Telegram handler are finalized in the agent request log, and image uploads are cleaned up when downstream persistence fails.
 
 ## Current deployment
 
-- aria-telegram: active, version 47.
-- aria-agent: active, version 44; legacy web-agent surface is not used by the Dashboard.
+- aria-telegram: active, version 48.
+- aria-agent: active, version 45; legacy endpoint is not used by the Dashboard.
 - aria-notify: active, version 15.
 - aria-dashboard: active, version 4.
 - aria-chat: legacy endpoint retained for compatibility; not linked from the Dashboard.
