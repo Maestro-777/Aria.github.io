@@ -66,3 +66,152 @@
   .mobile-menu { display: none !important; }
   .mobile-backdrop { display: none !important; }
 }
+
+
+/* ARIA 2.2 — layout calibration layer.
+   Keep every page aligned to the same grid and prevent content from forcing overflow. */
+:root {
+  --layout-gutter: clamp(18px, 2.4vw, 36px);
+  --layout-gap: clamp(12px, 1.2vw, 18px);
+}
+html, body { width: 100%; max-width: 100%; overflow-x: clip; }
+body { letter-spacing: normal; }
+.app-shell, .main-shell, .content, #content { min-width: 0; }
+.main-shell { width: calc(100% - var(--sidebar-width)); }
+.content {
+  width: 100%;
+  max-width: 1640px;
+  padding-inline: var(--layout-gutter);
+}
+#content > * { min-width: 0; }
+.grid { min-width: 0; align-items: stretch; }
+.grid > *, .dashboard-grid > *, .calendar-layout > *, .analytics-layout > * { min-width: 0; }
+.metric-grid, .notes-grid, .account-grid, .category-groups, .status-grid,
+.reminder-metrics, .activity-metrics, .system-metrics, .cards-grid {
+  align-items: stretch;
+}
+.metric-card, .panel, .note-card, .account-card, .budget-card, .status-card {
+  min-width: 0;
+  max-width: 100%;
+}
+.metric-card { display: flex; flex-direction: column; }
+.metric-top { min-width: 0; align-items: center; }
+.metric-top > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.metric-value {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.metric-caption { overflow-wrap: anywhere; }
+.panel-head { min-width: 0; }
+.panel-head > * { min-width: 0; }
+.page-head { min-width: 0; }
+.page-head > div { min-width: 0; }
+.head-actions { flex-wrap: wrap; }
+.page-insight { min-width: 0; }
+.page-insight > div:nth-child(2) { min-width: 0; }
+.page-insight strong, .page-insight small { overflow-wrap: anywhere; }
+.table-wrap { width: 100%; min-width: 0; overscroll-behavior-x: contain; }
+.data-table { width: 100%; }
+.chart-wrap { min-width: 0; }
+.chart-wrap svg { max-width: 100%; }
+.calendar-grid { min-width: 0; }
+.calendar-day { min-width: 0; }
+.category-bar-label > * { min-width: 0; }
+.category-bar-label strong { text-align: right; overflow-wrap: anywhere; }
+.status-card { min-width: 0; }
+.status-copy { min-width: 0; }
+.status-copy strong, .status-copy small { overflow-wrap: anywhere; }
+.footer { min-width: 0; }
+.footer span { min-width: 0; }
+
+/* Large desktop: balanced two-column workspace and four equal KPI cards. */
+@media (min-width: 1440px) {
+  .metric-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .dashboard-grid { grid-template-columns: minmax(0, 1.45fr) minmax(340px, .9fr); gap: 18px; }
+  .content { padding-top: 36px; }
+  .panel { padding: 22px; }
+}
+/* Standard desktop and laptop. */
+@media (min-width: 901px) and (max-width: 1439px) {
+  .main-shell { width: calc(100% - var(--sidebar-width)); }
+  .content { padding-inline: clamp(18px, 2vw, 28px); }
+  .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dashboard-grid { grid-template-columns: minmax(0, 1.2fr) minmax(280px, .9fr); }
+  .notes-grid, .account-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* Tablet: one clear content column; no squeezed side-by-side panels. */
+@media (min-width: 621px) and (max-width: 900px) {
+  .main-shell { width: 100%; margin-left: 0; }
+  .topbar { height: 64px; padding-inline: 18px; }
+  .content { padding: 26px 20px 36px; }
+  .dashboard-grid, .calendar-layout, .analytics-layout { grid-template-columns: minmax(0, 1fr); }
+  .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .notes-grid, .account-grid, .category-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .page-head { align-items: flex-start; }
+  .head-actions { justify-content: flex-start; }
+  .welcome-hero { grid-template-columns: minmax(0, 1fr) 170px; }
+  .chart-wrap { height: 230px; }
+}
+/* Mobile: predictable single-column cards, compact KPI pairs and touch-sized controls. */
+@media (max-width: 620px) {
+  .main-shell { width: 100%; }
+  .topbar { width: 100%; gap: 8px; }
+  .topbar-left { flex: 1 1 auto; min-width: 0; }
+  .topbar-actions { flex: 0 0 auto; }
+  .breadcrumb { min-width: 0; }
+  .breadcrumb > span:first-child, .crumb-sep { display: none; }
+  .breadcrumb strong { max-width: 38vw; }
+  .content {
+    width: 100%;
+    padding: 18px 14px calc(34px + var(--mobile-nav-height) + env(safe-area-inset-bottom));
+  }
+  .page-head { width: 100%; align-items: flex-start; gap: 10px; }
+  .page-title { max-width: 100%; font-size: clamp(23px, 7vw, 28px); }
+  .page-subtitle { max-width: 62ch; }
+  .head-actions { width: 100%; display: flex; flex-wrap: wrap; gap: 7px; }
+  .head-actions > * { max-width: 100%; }
+  .welcome-hero { width: 100%; }
+  .welcome-actions { flex-wrap: wrap; }
+  .metric-grid, .analytics-metrics, .system-metrics, .activity-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+  .metric-card { min-height: 122px; padding: 13px; }
+  .metric-top { align-items: flex-start; }
+  .metric-value { font-size: clamp(16px, 4.7vw, 21px); line-height: 1.18; }
+  .dashboard-grid, .calendar-layout, .analytics-layout,
+  .notes-grid, .account-grid, .category-groups, .status-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .panel { width: 100%; padding: 15px; }
+  .panel-head { align-items: flex-start; gap: 9px; }
+  .panel-title { font-size: 13px; }
+  .chart-wrap { width: 100%; height: 210px; }
+  .page-insight { align-items: flex-start; }
+  .page-insight-mark { flex: 0 0 auto; }
+  .calendar-layout > .panel { padding: 12px; }
+  .calendar-day { min-height: 58px; }
+  .data-table { min-width: 620px; }
+  .table-toolbar { flex-wrap: wrap; }
+  .footer { flex-wrap: wrap; gap: 6px 12px; padding-inline: 14px; }
+  .footer span:last-child { max-width: 100%; text-align: left; }
+  .status-card { align-items: center; }
+  .toast-region { left: 12px; right: 12px; width: auto; }
+}
+@media (max-width: 380px) {
+  .content { padding-inline: 10px; }
+  .metric-grid, .analytics-metrics, .system-metrics, .activity-metrics { gap: 7px; }
+  .metric-card { padding: 11px; }
+  .metric-top { font-size: 8px; }
+  .metric-value { font-size: 15px; }
+  .panel { padding: 12px; }
+  .page-insight { gap: 9px; padding: 12px; }
+  .page-insight-icon { width: 34px; height: 34px; }
+  .page-insight-mark { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .metric-card, .note-card, .account-card, .budget-card { transition: none; }
+}
