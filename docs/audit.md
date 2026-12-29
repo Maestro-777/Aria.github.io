@@ -27,7 +27,8 @@ A new calendar_event_deliveries table records Telegram notification attempts per
 
 ## Reliability controls
 
-- Telegram update IDs are deduplicated through the existing agent request key.
+- Telegram update IDs are deduplicated through the existing agent request key. Empty model responses are now recorded as failed instead of silently appearing successful; verified database mutations have deterministic server-side fallback replies, and Telegram send failures are reflected in request status.
+- Telegram video, video-note and animation messages receive an explicit unsupported-media response; image signed-URL failures are finalized in the request log.
 - Reminder delivery uses an atomic database claim function and a stale-claim recovery window to prevent concurrent duplicate sends.
 - Recurring reminders advance their due date only after Telegram accepts the notification; one-time reminders are marked completed.
 - Calendar notifications use a unique event-occurrence/reminder-offset key and an atomic claim function. Daily, weekly, monthly and yearly recurrence are supported.
@@ -38,11 +39,11 @@ A new calendar_event_deliveries table records Telegram notification attempts per
 
 ## Current deployment
 
-- aria-telegram: active, version 50.
-- aria-agent: active, version 47; legacy endpoint is not used by the Dashboard.
+- aria-telegram: active, version 51; the only conversational runtime.
+- aria-agent: retired with HTTP 410 Gone; the former web-agent is no longer an active interface.
 - aria-notify: active, version 15.
-- aria-dashboard: active, version 4.
-- aria-chat: legacy endpoint retained for compatibility; not linked from the Dashboard.
+- aria-dashboard: active, version 4; read-only and opened from Telegram.
+- aria-chat: legacy endpoint retained but not referenced by the current Dashboard or Telegram flow.
 - Database changes are additive. No existing business records were deleted or rewritten.
 
 ## Known deployment dependency
