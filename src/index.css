@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { --mobile-nav-height: 66px; }
+.aria-mobile-navigation { display: none; }
+.aria-dialog-overlay {
+  position: fixed; inset: 0; z-index: 80;
+  background: rgba(3, 8, 20, .58);
+  backdrop-filter: blur(4px);
+  animation: aria-overlay-in .18s ease-out;
+}
+.aria-dialog-content {
+  position: fixed; z-index: 81; outline: none;
+  color: var(--text); background: var(--surface);
+  border: 1px solid var(--line-strong); box-shadow: var(--shadow-lg);
+}
+.aria-mobile-sheet {
+  inset: auto 10px calc(var(--mobile-nav-height) + env(safe-area-inset-bottom) + 10px);
+  max-height: min(76dvh, 680px);
+  display: flex; flex-direction: column; gap: 16px;
+  padding: 14px 16px max(16px, env(safe-area-inset-bottom));
+  border-radius: 22px; overflow: auto;
+  animation: aria-sheet-in .2s ease-out;
+}
+.aria-sheet-grabber { width: 34px; height: 4px; flex: none; margin: 0 auto; border-radius: 99px; background: var(--line-strong); }
+.aria-sheet-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; min-width: 0; }
+.aria-dialog-title { color: var(--text); font: 750 17px/1.3 Manrope, sans-serif; letter-spacing: -.3px; }
+.aria-dialog-description { margin-top: 4px; color: var(--muted); font-size: 10px; line-height: 1.5; }
+.aria-sheet-current { flex: none; max-width: 42%; padding: 5px 8px; border-radius: 7px; background: var(--accent-soft); color: var(--accent); font-size: 9px; font-weight: 700; overflow-wrap: anywhere; }
+.aria-dialog-close { position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 9px; background: var(--surface-2); color: var(--muted); cursor: pointer; }
+.aria-dialog-close:hover { color: var(--text); background: var(--surface-3); }
+.aria-sheet-groups { display: grid; gap: 17px; overflow: auto; overscroll-behavior: contain; }
+.aria-sheet-group h3 { margin: 0 0 8px; color: var(--faint); font-size: 9px; font-weight: 750; letter-spacing: 1px; text-transform: uppercase; }
+.aria-sheet-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+.aria-mobile-sheet-item { min-width: 0; min-height: 44px; display: flex; align-items: center; gap: 10px; padding: 0 11px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); color: var(--muted); text-align: left; font-size: 11px; font-weight: 600; cursor: pointer; transition: background .15s, color .15s, border-color .15s; }
+.aria-mobile-sheet-item span { min-width: 0; overflow-wrap: anywhere; }
+.aria-mobile-sheet-item:hover { border-color: var(--line-strong); color: var(--text); }
+.aria-mobile-sheet-item.is-active { border-color: rgba(154,145,255,.25); background: var(--accent-soft); color: var(--accent); }
+.aria-mobile-nav-item:focus-visible,.aria-mobile-sheet-item:focus-visible,.aria-dialog-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@keyframes aria-overlay-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes aria-sheet-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (max-width: 620px) {
+  :root { --mobile-nav-height: 66px; }
+  .aria-mobile-navigation { position: fixed; z-index: 70; inset: auto 0 0; display: block; padding: 0 9px max(7px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: color-mix(in srgb, var(--surface) 94%, transparent); backdrop-filter: blur(18px); }
+  .aria-mobile-nav-bar { width: 100%; max-width: 560px; min-height: var(--mobile-nav-height); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: center; gap: 2px; margin: 0 auto; }
+  .aria-mobile-nav-item { min-width: 0; min-height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 5px 2px; border: 0; border-radius: 10px; background: transparent; color: var(--faint); font-size: 9px; font-weight: 650; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .aria-mobile-nav-item span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .aria-mobile-nav-item.is-active { color: var(--accent); background: var(--accent-soft); }
+  .content { padding-bottom: calc(30px + var(--mobile-nav-height) + env(safe-area-inset-bottom)); }
+  .footer { padding-bottom: calc(14px + var(--mobile-nav-height) + env(safe-area-inset-bottom)); }
+  .mobile-menu { display: none !important; }
+  .mobile-backdrop { display: none !important; }
+}
