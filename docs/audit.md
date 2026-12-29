@@ -36,9 +36,9 @@ A new calendar_event_deliveries table records Telegram notification attempts per
 
 ## Current deployment
 
-- aria-telegram: active, version 45.
-- aria-agent: active, version 42.
-- aria-notify: active, version 13.
+- aria-telegram: active, version 47.
+- aria-agent: active, version 44; legacy web-agent surface is not used by the Dashboard.
+- aria-notify: active, version 15.
 - aria-dashboard: active, version 4.
 - aria-chat: legacy endpoint retained for compatibility; not linked from the Dashboard.
 - Database changes are additive. No existing business records were deleted or rewritten.
