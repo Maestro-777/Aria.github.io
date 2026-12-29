@@ -25,11 +25,30 @@
   --blue: #82baf5;
   --shadow: 0 14px 36px rgba(0, 0, 0, .19);
   --shadow-lg: 0 28px 76px rgba(0, 0, 0, .32);
-  --radius: 18px;
+  --radius-xs: 6px;
   --radius-sm: 12px;
+  --radius: 18px;
+  --radius-lg: 22px;
+  --radius-xl: 26px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --font-ui: "DM Sans", Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: Manrope, "DM Sans", sans-serif;
+  --text-xs: 9px;
+  --text-sm: 11px;
+  --text-md: 13px;
+  --text-lg: 16px;
+  --duration-fast: 140ms;
+  --duration-normal: 180ms;
+  --ease-standard: cubic-bezier(.2, .8, .2, 1);
   --sidebar-width: 252px;
   --content-width: 1580px;
-  font-family: "DM Sans", Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: var(--font-ui);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 }
@@ -114,7 +133,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   color: var(--muted);
   font-size: 11px;
   font-weight: 560;
-  transition: background .16s ease, color .16s ease, border-color .16s ease;
+  transition: background var(--duration-normal) var(--ease-standard), color var(--duration-normal) var(--ease-standard), border-color var(--duration-normal) var(--ease-standard);
 }
 .nav-item:hover { background: var(--surface-2); color: var(--text); }
 .nav-item.active {
