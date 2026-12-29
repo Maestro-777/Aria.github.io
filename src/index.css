@@ -49,7 +49,10 @@
   .aria-mobile-nav-bar { width: 100%; max-width: 560px; min-height: var(--mobile-nav-height); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: center; gap: 2px; margin: 0 auto; }
   .aria-mobile-nav-item { min-width: 0; min-height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 5px 2px; border: 0; border-radius: 10px; background: transparent; color: var(--faint); font-size: 9px; font-weight: 650; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   .aria-mobile-nav-item span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .aria-mobile-nav-item:hover { color: var(--text); background: var(--surface-2); }
+  .aria-mobile-nav-item:active { transform: scale(.97); }
   .aria-mobile-nav-item.is-active { color: var(--accent); background: var(--accent-soft); }
+  .aria-mobile-sheet-item:active { transform: translateY(1px); }
   .content { padding-bottom: calc(30px + var(--mobile-nav-height) + env(safe-area-inset-bottom)); }
   .footer { padding-bottom: calc(14px + var(--mobile-nav-height) + env(safe-area-inset-bottom)); }
   .mobile-menu { display: none !important; }
