@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import {
-  Activity, Bell, CalendarDays, ChartNoAxesCombined, CircleDollarSign,
+  Activity, Bell, CalendarDays, ChartLine, CircleDollarSign,
   FileText, FolderKanban, LayoutDashboard, MoreHorizontal, ShieldCheck,
   TrendingDown, TrendingUp, Wallet, X
 } from "lucide-react";
@@ -77,7 +77,7 @@ export function MobileNavigation() {
         ))}
         <Dialog open={open} onOpenChange={setOpen}>
           <DialogTrigger asChild>
-            <button type="button" className={`aria-mobile-nav-item ${open || !mainItems.some(x => x[0] === page) ? "is-active" : ""}`} aria-label="Открыть остальные разделы" aria-expanded={open}>
+            <button type="button" className={`aria-mobile-nav-item ${open || (!mainItems.some(x => x[0] === page) && !isFinance) ? "is-active" : ""}`} aria-label="Открыть остальные разделы" aria-expanded={open}>
               <MoreHorizontal size={20} strokeWidth={1.8} aria-hidden="true" />
               <span>Ещё</span>
             </button>
