@@ -99,3 +99,41 @@ This inventory does not claim to have audited every check constraint, index, tri
 ## Change safety
 
 This audit was read-only. No SQL DDL, production data mutation, RLS change, Edge Function deployment, or secret change was performed.
+
+
+## Additional metadata inspection
+
+### Storage
+
+One bucket was observed:
+- `aria-images` — private bucket, 10 MiB file limit, allowed MIME types JPEG, PNG, WebP and GIF.
+
+The bucket's object-level policies were not independently enumerated in this pass. The existing Telegram handler's image-ingestion behavior is described in the Aria 2.0 audit; Aria 3.0 must preserve private storage and owner-prefixed object paths.
+
+### Trigger coverage
+
+An `AFTER INSERT OR UPDATE OR DELETE` audit trigger using `capture_aria_audit_event()` was observed on:
+- `budgets`
+- `calendar_events`
+- `financial_accounts`
+- `financial_transactions`
+- `notes`
+- `reminders`
+
+This means these entities already have database-level audit capture. The Aria 3.0 API should avoid writing duplicate audit rows for these same changes unless the existing trigger is proven insufficient. Categories do not appear in the observed trigger list.
+
+### Migration history
+
+The database reports migrations from `20261228195346` through `20261229020226`, including core personal data, secure account balances view, agent platform, Telegram reminders, archive support, private image storage, message attachments, reliable reminder/calendar delivery, recurring calendar occurrences and scheduler health. This is metadata only; migration SQL bodies were not fetched in this audit.
+
+### Advisor findings
+
+- Security advisor: one WARN — Supabase Auth leaked-password protection is disabled. This should be reviewed in the Auth configuration; it is not a reason to alter the Aria application schema.
+- Performance advisor: 13 INFO findings for currently unused indexes. Do not remove them as part of Aria 3.0; the workload may change and several support planned queries/foreign-key access paths.
+
+### Important implementation implications
+
+- Existing audit triggers cover core CRUD entities. Verify their exact payload/source behavior before adding API-level audit writes.
+- Private image bucket already exists; no second image bucket should be created.
+- No production schema migration is justified merely to add ordinary CRUD for entities whose columns and owner constraints already exist.
+- Before financial writes, inspect exact CHECK constraints and the agent runtime's existing transaction/transfer implementation. Do not assume a direct table insert is sufficient.
