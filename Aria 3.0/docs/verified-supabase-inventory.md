@@ -137,3 +137,18 @@ The database reports migrations from `20261228195346` through `20261229020226`, 
 - Private image bucket already exists; no second image bucket should be created.
 - No production schema migration is justified merely to add ordinary CRUD for entities whose columns and owner constraints already exist.
 - Before financial writes, inspect exact CHECK constraints and the agent runtime's existing transaction/transfer implementation. Do not assume a direct table insert is sufficient.
+
+
+## Financial integrity finding requiring resolution before transaction writes
+
+The live definition returned for `public.account_balances` computes balances from `financial_accounts.opening_balance_minor`, outgoing transaction amounts and incoming transfer amounts. However, the inspected view definition did **not** contain an `is_archived = false` predicate for either the outgoing transaction aggregation or the incoming-transfer subquery.
+
+This conflicts with the migration name `exclude_archived_transactions_from_account_balances` and the existing architecture/audit documentation, which state that archived transactions are excluded from balances.
+
+This is a verified discrepancy between live view SQL and repository documentation. It has not been changed. Before enabling transaction create/edit/archive in Aria 3.0:
+1. Reconcile the expected accounting semantics with the owner.
+2. Inspect the migration SQL and actual view options/security mode.
+3. Add regression queries for income, expense, transfer, archive and restore.
+4. Only then propose a reviewed view correction if the discrepancy is confirmed.
+
+Do not deploy financial mutation endpoints until this is resolved. Also validate that transfer source and destination accounts have the same currency: the current schema has a single `amount_minor` and `currency_code` per transaction, and the CHECK constraint does not enforce currency equality between the two accounts.
