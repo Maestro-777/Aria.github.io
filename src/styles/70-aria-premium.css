@@ -320,7 +320,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 }
 .welcome-readonly { color: var(--faint); font-size: 9px; }
 .welcome-date { color: var(--muted); font-size: 10px; }
-.welcome-orbit { opacity: .76; transform: scale(.94); transform-origin: center; }
+.welcome-orbit { opacity: .76; transform: translate(50%, -50%) scale(.94); transform-origin: center; }
 .orbit-ring { border-color: color-mix(in srgb, var(--accent) 18%, transparent); }
 .orbit-core { border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent); background: linear-gradient(145deg, var(--surface-2), var(--surface)); box-shadow: 0 12px 42px rgba(0,0,0,.12), 0 0 46px var(--accent-soft); }
 .orbit-core-mark { color: var(--accent); }
