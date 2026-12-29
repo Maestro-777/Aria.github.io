@@ -95,20 +95,20 @@ export function MobileNavigation() {
               <span>Ещё</span>
             </button>
           </DialogTrigger>
-          <DialogContent className="aria-mobile-sheet" aria-describedby="mobile-menu-description">
+          <DialogContent className="aria-mobile-sheet flex flex-col gap-4" aria-describedby="mobile-menu-description">
             <div className="aria-sheet-grabber" aria-hidden="true" />
-            <div className="aria-sheet-heading">
+            <div className="aria-sheet-heading flex items-start justify-between gap-3 min-w-0">
               <div>
                 <DialogTitle>Разделы ARIA</DialogTitle>
                 <DialogDescription id="mobile-menu-description">Быстрый переход по панели управления</DialogDescription>
               </div>
               <span className="aria-sheet-current">{selected}</span>
             </div>
-            <div className="aria-sheet-groups">
+            <div className="aria-sheet-groups grid gap-4">
               {groups.map(group => (
                 <section className="aria-sheet-group" key={group.title}>
                   <h3>{group.title}</h3>
-                  <div className="aria-sheet-grid">
+                  <div className="aria-sheet-grid grid grid-cols-2 gap-2">
                     {group.items.map(([id, label, Icon]) => (
                       <NavigationButton key={id} page={id} label={label} Icon={Icon}
                         active={id === page} onSelect={selectPage} />
