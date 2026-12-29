@@ -39,6 +39,7 @@ Financial transactions use Telegram confirmation buttons when the owner policy r
 - Recurring reminders advance their due_at only after successful delivery. Daily, weekly, monthly and yearly recurrence are supported.
 - Calendar events can define reminder_minutes and recurrence. The notifier computes the next event occurrence in the event timezone and records each event-occurrence/reminder-offset delivery exactly once.
 - Before creating or moving an event, Aria checks overlaps against existing one-time and recurring events for the next 366 days. A conflict blocks the write; an intentional overlap requires explicit user confirmation.
+- Updates to mutable records use updated_at optimistic concurrency checks where supported, so stale writes are rejected instead of silently overwriting newer values.
 - The scheduler-health RPC checks cron activity, the latest cron run and the latest HTTP response. The cron request timeout is 10 seconds.
 
 ## Dashboard contents
