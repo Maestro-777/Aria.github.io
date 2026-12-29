@@ -4,6 +4,7 @@
 @import "./styles/30-analytics-system.css";
 @import "./styles/40-budgets-activity.css";
 @import "./styles/50-visual-polish.css";
+@import "./styles/70-aria-premium.css";
 
 @tailwind base;
 @tailwind components;
