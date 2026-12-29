@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="Aria — персональная панель управления">
+  <title>Aria — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Aria dashboard">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span class="brand-name">aria<span class="brand-dot">.</span><small>PERSONAL INTELLIGENCE</small></span>
+      </a>
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav class="nav-list" aria-label="Основная навигация">
+        <button class="nav-item active" data-page="overview"><span class="nav-icon" data-icon="grid"></span><span>Overview</span></button>
+        <button class="nav-item" data-page="notes"><span class="nav-icon" data-icon="notebook"></span><span>Notes</span><span class="nav-count" id="nav-notes">—</span></button>
+        <button class="nav-item" data-page="reminders"><span class="nav-icon" data-icon="bell"></span><span>Reminders</span><span class="nav-count" id="nav-reminders">—</span></button>
+        <button class="nav-item" data-page="calendar"><span class="nav-icon" data-icon="calendar"></span><span>Calendar</span></button>
+      </nav>
+      <div class="sidebar-label sidebar-label-spaced">FINANCE</div>
+      <nav class="nav-list" aria-label="Финансы">
+        <button class="nav-item" data-page="income"><span class="nav-icon" data-icon="trending-up"></span><span>Income</span></button>
+        <button class="nav-item" data-page="expenses"><span class="nav-icon" data-icon="trending-down"></span><span>Expenses</span></button>
+        <button class="nav-item" data-page="accounts"><span class="nav-icon" data-icon="wallet"></span><span>Accounts</span></button>
+        <button class="nav-item" data-page="categories"><span class="nav-icon" data-icon="layers"></span><span>Categories</span></button>
+        <button class="nav-item" data-page="analytics"><span class="nav-icon" data-icon="chart"></span><span>Analytics</span></button>
+      </nav>
+      <div class="sidebar-label sidebar-label-spaced">OPERATIONS</div>
+      <nav class="nav-list" aria-label="Операции">
+        <button class="nav-item" data-page="activity"><span class="nav-icon" data-icon="activity"></span><span>Activity</span></button>
+        <button class="nav-item" data-page="approvals"><span class="nav-icon" data-icon="shield-check"></span><span>Approvals</span><span class="nav-count" id="nav-approvals">—</span></button>
+        <button class="nav-item" data-page="system"><span class="nav-icon" data-icon="cpu"></span><span>System status</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="connection-card">
+          <span class="status-pulse"></span>
+          <div><strong>Private workspace</strong><small>Owner access only</small></div>
+          <span class="lock-icon" data-icon="lock"></span>
+        </div>
+        <div class="sidebar-user">
+          <div class="avatar">A</div>
+          <div class="user-meta"><strong id="sidebar-user-name">Aria owner</strong><small>Personal account</small></div>
+          <span class="read-only-tag">READ ONLY</span>
+        </div>
+      </div>
+    </aside>
+    <div class="main-shell">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-button mobile-menu" id="mobile-menu" aria-label="Открыть меню"><span data-icon="menu"></span></button>
+          <div class="breadcrumb"><span>Workspace</span><span class="crumb-sep">/</span><strong id="breadcrumb-current">Overview</strong></div>
+        </div>
+        <div class="topbar-actions">
+          <label class="search-box"><span data-icon="search"></span><input id="global-search" type="search" placeholder="Поиск по данным…" autocomplete="off"><kbd>⌘ K</kbd></label>
+          <button class="icon-button" id="refresh-button" aria-label="Обновить данные" title="Обновить"><span data-icon="refresh"></span></button>
+          <button class="icon-button theme-toggle" id="theme-toggle" aria-label="Переключить тему" title="Тема"><span data-icon="sun"></span></button>
+          <a class="telegram-link" href="https://t.me/peassistn8_bot" target="_blank" rel="noreferrer"><span data-icon="send"></span><span>Telegram</span></a>
+        </div>
+      </header>
+      <main class="content" id="content">
+        <section class="loading-state"><div class="loader-mark"><span></span><span></span><span></span></div><strong>Подключение к Aria</strong><p>Проверяю защищённый доступ и загружаю актуальные данные.</p></section>
+      </main>
+      <footer class="footer"><span>ARIA · PERSONAL INTELLIGENCE</span><span id="last-updated">Данные не загружены</span></footer>
+    </div>
+  </div>
+  <div class="mobile-backdrop" id="mobile-backdrop"></div>
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+</body>
+</html>
