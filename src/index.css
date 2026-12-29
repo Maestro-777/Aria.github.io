@@ -4,6 +4,8 @@
 
 :root { --mobile-nav-height: 66px; }
 .aria-mobile-navigation { display: none; }
+.aria-button { font: inherit; cursor: pointer; }
+.aria-button:disabled { opacity: .48; cursor: not-allowed; }
 .aria-dialog-overlay {
   position: fixed; inset: 0; z-index: 80;
   background: rgba(3, 8, 20, .58);
