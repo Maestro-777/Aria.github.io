@@ -649,7 +649,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 @media (max-width: 620px) {
   :root { --sidebar-width: 0px; --mobile-nav-height: 66px; }
   body { background: var(--bg); }
-  .sidebar { display: none; }
+  /* Preserve the legacy off-canvas drawer and its open/backdrop interaction. */
+  .sidebar { display: flex; width: var(--sidebar-width); }
   .main-shell { margin-left: 0; }
   .topbar { height: 60px; padding: 0 12px; }
   .breadcrumb { gap: 6px; font-size: 9px; }
