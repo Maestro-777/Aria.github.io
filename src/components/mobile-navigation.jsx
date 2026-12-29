@@ -58,13 +58,19 @@ function NavigationButton({ page, label, Icon, active, onSelect, compact = false
 export function MobileNavigation() {
   const [page, setPage] = useState("overview");
   const [open, setOpen] = useState(false);
+  const [visible, setVisible] = useState(false);
   const isFinance = financePages.has(page);
   const selected = useMemo(() => groups.flatMap(group => group.items).find(item => item[0] === page)?.[1] || "Раздел", [page]);
 
   useEffect(() => {
     const update = event => setPage(event.detail?.page || "overview");
+    const access = event => setVisible(event.detail?.authenticated === true);
     document.addEventListener("aria:pagechange", update);
-    return () => document.removeEventListener("aria:pagechange", update);
+    document.addEventListener("aria:dashboard-access", access);
+    return () => {
+      document.removeEventListener("aria:pagechange", update);
+      document.removeEventListener("aria:dashboard-access", access);
+    };
   }, []);
 
   const selectPage = next => {
@@ -72,6 +78,8 @@ export function MobileNavigation() {
     sendNavigation(next);
     setPage(next);
   };
+
+  if (!visible) return null;
 
   return createPortal(
     <div className="aria-mobile-navigation">
