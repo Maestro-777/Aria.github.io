@@ -3,7 +3,7 @@ import { createPortal } from "react-dom";
 import {
   Activity, Bell, CalendarDays, ChartLine, CircleDollarSign,
   FileText, FolderKanban, LayoutDashboard, MoreHorizontal, ShieldCheck,
-  TrendingDown, TrendingUp, Wallet, X
+  TrendingDown, TrendingUp, Wallet
 } from "lucide-react";
 import {
   Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger
@@ -17,7 +17,7 @@ const groups = [
   { title: "Финансы", items: [
     ["income", "Доходы", TrendingUp], ["expenses", "Расходы", TrendingDown],
     ["accounts", "Счета", Wallet], ["categories", "Категории", FolderKanban],
-    ["budgets", "Бюджеты", ChartNoAxesCombined], ["analytics", "Аналитика", CircleDollarSign]
+    ["budgets", "Бюджеты", ChartLine], ["analytics", "Аналитика", CircleDollarSign]
   ]},
   { title: "Система", items: [
     ["activity", "Активность", Activity], ["approvals", "Подтверждения", ShieldCheck],
