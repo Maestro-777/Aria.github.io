@@ -308,3 +308,5 @@ kbd{flex:none;padding:2px 5px;border:1px solid var(--line-strong);border-radius:
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+.skip-link{position:fixed;top:10px;left:10px;z-index:100;transform:translateY(-160%);padding:10px 14px;border-radius:9px;background:var(--accent-strong);color:#fff;font-size:12px;font-weight:700;text-decoration:none}
+.skip-link:focus{transform:translateY(0)}
