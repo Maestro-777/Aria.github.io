@@ -636,7 +636,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 @media (max-width: 900px) {
   :root { --sidebar-width: 218px; }
   .sidebar { width: 218px; padding-inline: 11px; }
-  .main-shell { margin-left: 218px; }
+  /* Keep the existing tablet drawer contract: the sidebar stays off-canvas until opened. */
+  .main-shell { margin-left: 0; }
   .topbar { padding-inline: 17px; }
   .content { padding-inline: 17px; }
   .read-only-tag { display: none; }
