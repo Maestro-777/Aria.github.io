@@ -10,7 +10,6 @@ The dashboard uses a layered CSS architecture. Keep visual changes in the smalle
 | `30-analytics-system.css` | Analytics, calendar and system status |
 | `40-budgets-activity.css` | Budgets and audit/activity surfaces |
 | `50-visual-polish.css` | Legacy refinement layer retained for compatibility |
-
 | `70-aria-premium.css` | Active premium visual system, theme tokens, page surfaces and responsive refinements |
 
 `src/index.css` is the single Vite entrypoint for these modules and the React mobile-navigation styles. `styles.css` remains a compatibility import only. The existing `app.js` data renderer, Supabase API, authentication and read-only dashboard behavior are intentionally unchanged.
