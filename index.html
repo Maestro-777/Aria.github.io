@@ -13,6 +13,7 @@
   <script type="module" src="./app.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#content">Перейти к содержимому</a>
   <div class="app-shell">
     <aside class="sidebar" id="sidebar">
       <a class="brand" href="#" aria-label="Aria dashboard">
@@ -31,7 +32,8 @@
         <button class="nav-item" data-page="income"><span class="nav-icon" data-icon="trending-up"></span><span>Income</span></button>
         <button class="nav-item" data-page="expenses"><span class="nav-icon" data-icon="trending-down"></span><span>Expenses</span></button>
         <button class="nav-item" data-page="accounts"><span class="nav-icon" data-icon="wallet"></span><span>Accounts</span></button>
-        <button class="nav-item" data-page="categories"><span class="nav-icon" data-icon="layers"></span><span>Categories</span></button>\n        <button class="nav-item" data-page="budgets"><span class="nav-icon" data-icon="chart"></span><span>Budgets</span><span class="nav-count" id="nav-budgets">—</span></button>
+        <button class="nav-item" data-page="categories"><span class="nav-icon" data-icon="layers"></span><span>Categories</span></button>
+        <button class="nav-item" data-page="budgets"><span class="nav-icon" data-icon="chart"></span><span>Budgets</span><span class="nav-count" id="nav-budgets">—</span></button>
         <button class="nav-item" data-page="analytics"><span class="nav-icon" data-icon="chart"></span><span>Analytics</span></button>
       </nav>
       <div class="sidebar-label sidebar-label-spaced">OPERATIONS</div>
@@ -66,7 +68,7 @@
           <a class="telegram-link" href="https://t.me/peassistn8_bot" target="_blank" rel="noreferrer"><span data-icon="send"></span><span>Telegram</span></a>
         </div>
       </header>
-      <main class="content" id="content">
+      <main class="content" id="content" tabindex="-1" aria-live="polite">
         <section class="loading-state"><div class="loader-mark"><span></span><span></span><span></span></div><strong>Подключение к Aria</strong><p>Проверяю защищённый доступ и загружаю актуальные данные.</p></section>
       </main>
       <footer class="footer"><span>ARIA · PERSONAL INTELLIGENCE</span><span id="last-updated">Данные не загружены</span></footer>
