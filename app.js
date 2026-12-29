@@ -27,7 +27,11 @@ const icons = {
  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
  file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8m-8 4h8"/>',
  arrow:'<path d="M5 12h14m-7-7 7 7-7 7"/>',
- receipt:'<path d="M4 3v18l3-2 3 2 2-2 3 2 2-2 3 2V3l-3 2-2-2-3 2-2-2-3 2z"/><path d="M8 9h8m-8 4h8"/>'
+ receipt:'<path d="M4 3v18l3-2 3 2 2-2 3 2 2-2 3 2V3l-3 2-2-2-3 2-2-2-3 2z"/><path d="M8 9h8m-8 4h8"/>',
+ 'file-text':'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8m-8 4h8"/>',
+ 'check-circle':'<circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/>',
+ shield:'<path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11"/>',
+ 'chart-no-axes-combined':'<path d="M3 3v18h18"/><path d="m7 14 4-4 4 4 6-7"/>'
 };
 function icon(name){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(icons[name]||icons.file)+'</svg>'}
 function esc(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
