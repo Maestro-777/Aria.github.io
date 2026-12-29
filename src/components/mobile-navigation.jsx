@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
+import { Button } from "./ui/button";
 import {
   Activity, Bell, CalendarDays, ChartLine, CircleDollarSign,
   FileText, FolderKanban, LayoutDashboard, MoreHorizontal, ShieldCheck,
@@ -37,19 +38,23 @@ function sendNavigation(page) {
 }
 
 function NavigationButton({ page, label, Icon, active, onSelect, compact = false }) {
+  if (compact) {
+    return (
+      <button type="button" className={\`aria-mobile-nav-item \${active ? "is-active" : ""}\`}
+        aria-current={active ? "page" : undefined} onClick={() => onSelect(page)}>
+        <Icon size={19} strokeWidth={1.8} aria-hidden="true" />
+        <span>{label}</span>
+      </button>
+    );
+  }
   return (
-    <button
-      type="button"
-      className={compact ? `aria-mobile-nav-item ${active ? "is-active" : ""}` : `aria-mobile-sheet-item ${active ? "is-active" : ""}`}
-      aria-current={active ? "page" : undefined}
-      onClick={() => onSelect(page)}
-    >
-      <Icon size={compact ? 19 : 17} strokeWidth={1.8} aria-hidden="true" />
+    <Button variant="ghost" size="nav" className={\`aria-mobile-sheet-item \${active ? "is-active" : ""}\`}
+      aria-current={active ? "page" : undefined} onClick={() => onSelect(page)}>
+      <Icon size={17} strokeWidth={1.8} aria-hidden="true" />
       <span>{label}</span>
-    </button>
+    </Button>
   );
 }
-
 export function MobileNavigation() {
   const [page, setPage] = useState("overview");
   const [open, setOpen] = useState(false);
