@@ -306,6 +306,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .welcome-hero .welcome-date { color: #aab6c6; }
 .welcome-hero .welcome-date strong { color: #f5f7fc; }
 .welcome-hero .welcome-date small { color: #aab6c6; }
+.welcome-hero .welcome-readonly { color: #9ba9bd; }
 .welcome-actions { gap: 8px; margin-top: 19px; }
 .welcome-telegram {
   min-height: 38px;
