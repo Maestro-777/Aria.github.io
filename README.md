@@ -23,4 +23,4 @@ All displayed records are fetched from the existing Supabase project. Empty stat
 
 ## Design
 
-A custom responsive UI with dark/light themes, overview metrics, financial history, accounts, notes, reminders, calendar, analytics, activity, approvals and system diagnostics.
+A custom responsive UI with dark/light themes, overview metrics, financial history, accounts, categories, budgets, notes, reminders, recurring calendar, selectable-period analytics, activity and notification history, approvals, system diagnostics and session logout.
