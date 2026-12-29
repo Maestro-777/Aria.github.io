@@ -3,6 +3,7 @@
 ## Interfaces
 
 - Telegram is the only conversational interface.
+- The former `aria-agent` web endpoint is retired and returns HTTP 410 Gone. Conversational requests must go through the linked private Telegram bot.
 - The Dashboard is read-only. It does not create, edit, archive, restore, or delete user records.
 - GitHub Pages serves static HTML, CSS and JavaScript.
 - Supabase remains the system of record.
